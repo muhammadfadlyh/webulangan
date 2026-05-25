@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>QuizMaster Pro | Ujian HTML, CSS, JS & PHP</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <!-- HALAMAN AWAL (LANDING PAGE) -->
+    <div class="landing-page" id="landingPage">
+        <div class="landing-container">
+            <div class="landing-card">
+                <div class="landing-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h1 class="landing-title">UlanganKu</span></h1>
+                <p class="landing-subtitle">Pertanyaan seputar Web Development</p>
+                
+                <div class="quiz-info">
+                    <div class="info-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span>20 Soal Pilihan Ganda</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Durasi: 30 Menit</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-code"></i>
+                        <span>HTML | CSS | PHP</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-layer-group"></i>
+                        <span>5 Pilihan Jawaban per Soal</span>
+                    </div>
+                </div>
+
+                <div class="warning-box">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <p>Pastikan koneksi stabil. Timer akan berjalan setelah mulai!</p>
+                </div>
+
+                <button class="start-btn" id="startQuizBtn">
+                    <i class="fas fa-play"></i> Mulai Kerjakan
+                    <i class="fas fa-arrow-right"></i>
+                </button>
+
+                <div class="landing-footer">
+                    <button class="view-history-landing" id="viewHistoryLandingBtn">
+                        <i class="fas fa-history"></i> Lihat Riwayat Nilai
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- HALAMAN KUIS UTAMA (awalnya tersembunyi) -->
+    <div class="app-container" id="quizApp" style="display: none;">
+        <!-- SIDEBAR / HISTORY PANEL -->
+        <aside class="history-sidebar" id="historySidebar">
+            <div class="sidebar-header">
+                <h3><i class="fas fa-clock-rotate-left"></i> Riwayat Nilai</h3>
+                <button class="close-history" id="closeHistoryBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="history-list" id="historyList">
+                <div class="empty-history">
+                    <i class="fas fa-chart-simple"></i>
+                    <p>Belum ada riwayat</p>
+                    <span>Selesaikan kuis untuk melihat skor</span>
+                </div>
+            </div>
+            <button class="clear-history-btn" id="clearHistoryBtn">
+                <i class="fas fa-trash-alt"></i> Hapus Semua Riwayat
+            </button>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="quiz-main">
+            <!-- TOP BAR -->
+            <div class="top-bar">
+                <button class="history-toggle" id="historyToggleBtn">
+                    <i class="fas fa-history"></i> Riwayat
+                </button>
+                <div class="quiz-logo">
+                    <i class="fas fa-brain"></i>
+                    <span>UlanganKu</span></span>
+                </div>
+                <div class="timer-container" id="timerContainer">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span id="timerDisplay">30:00</span>
+                </div>
+            </div>
+
+            <!-- QUIZ CARD -->
+            <div class="quiz-card" id="quizCard">
+                <div class="question-text" id="questionText">
+                    Loading soal...
+                </div>
+                <div class="options-grid" id="optionsContainer">
+                    <!-- 5 options akan di-generate via JS -->
+                </div>
+                <div class="quiz-footer">
+                    <button class="nav-btn prev-btn" id="prevBtn" disabled>
+                        <i class="fas fa-arrow-left"></i> Sebelumnya
+                    </button>
+                    <div class="question-counter" id="questionCounter">
+                        Soal <span id="currentQNum">1</span>/<span id="totalQ">20</span>
+                    </div>
+                    <button class="nav-btn next-btn" id="nextBtn">
+                        Selanjutnya <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PROGRESS BAR -->
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+
+            <!-- SUBMIT AREA (muncul di soal terakhir) -->
+            <div class="submit-area" id="submitArea" style="display: none;">
+                <button class="submit-quiz-btn" id="submitQuizBtn">
+                    <i class="fas fa-flag-checkered"></i> Selesaikan & Lihat Skor
+                </button>
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL RESULT -->
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-trophy"></i> Hasil Kuis Anda</h2>
+                <button class="close-modal" id="closeModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="score-circle" id="scoreCircle">
+                    <span class="score-number" id="finalScore">0</span>
+                    <span class="score-total">/ 100</span>
+                </div>
+                <div class="score-details">
+                    <p><i class="fas fa-check-circle" style="color: #10b981;"></i> Benar: <strong id="correctCount">0</strong></p>
+                    <p><i class="fas fa-times-circle" style="color: #ef4444;"></i> Salah: <strong id="wrongCount">0</strong></p>
+                    <p><i class="fas fa-chart-line"></i> Persentase: <strong id="percentage">0</strong>%</p>
+                    <p><i class="fas fa-clock"></i> Waktu Pengerjaan: <strong id="timeSpent">00:00</strong></p>
+                </div>
+                <div class="feedback-msg" id="feedbackMsg"></div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn restart-btn" id="restartBtn"><i class="fas fa-rotate-right"></i> Ulang Quiz</button>
+                <button class="modal-btn back-home-btn" id="backHomeBtn"><i class="fas fa-arrow-left"></i> Kembali ke Awal</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TIME'S UP -->
+    <div class="modal" id="timeUpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-hourglass-end"></i> Waktu Habis!</h2>
+            </div>
+            <div class="modal-body">
+                <div class="warning-icon">
+                    <i class="fas fa-clock" style="font-size: 64px; color: #ef4444;"></i>
+                </div>
+                <p style="font-size: 1.2rem; margin: 20px 0;">Waktu 30 menit telah habis. Kuis akan dinilai secara otomatis.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn restart-btn" id="timeUpCloseBtn">Lihat Hasil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL HISTORY (untuk landing page) -->
+    <div class="modal" id="historyModalLanding">
+        <div class="modal-content modal-history">
+            <div class="modal-header">
+                <h2><i class="fas fa-history"></i> Riwayat Nilai</h2>
+                <button class="close-modal" id="closeHistoryModalBtn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="history-list-full" id="historyListFull">
+                    <!-- History akan diisi JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn back-home-btn" id="clearHistoryFromLandingBtn">Hapus Riwayat</button>
+                <button class="modal-btn restart-btn" id="closeHistoryModalFooterBtn">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
